@@ -15,6 +15,7 @@ def render():
     ROJO="#bd132a"
 
     ESCALA_MORADA = ["#ff85ff", "#ff39f5", "#ea00ff", "#D400FF", "#B700FF", "#9900ff"]
+    ESCALA_ACTITUDES = ["#fd0000","#fd8f00","#d7da47","#72d16f","#4d4fb4"]
 
     # ------------------------------------------------------------------ datos
     @st.cache_data(show_spinner="Leyendo y limpiando el Excel…")
@@ -146,7 +147,7 @@ def render():
         c1, c2, c3 = st.columns([1, 2, 1])
         nivel = c1.radio("Nivel", ["Municipio", "Comunidad"], horizontal=True)
         etiqueta = c2.selectbox("Colorear por", list(METRICAS))
-        estilo = c3.selectbox("Mapa base", ["open-street-map", "carto-positron", "carto-darkmatter"])
+        estilo = c3.selectbox("Mapa base", ["light","dark","open-street-map", "satellite-streets"])
         metrica = METRICAS[etiqueta]
 
         d = f if nivel == "Municipio" else f[f["nivel_geo"] == "comunidad"]
@@ -174,7 +175,7 @@ def render():
                 hover.update({etiqueta: ":.0f", "n con dato": True})
             fig = px.scatter_map(
                 agg, lat="lat_p", lon="lon_p", size="n", color=color, hover_name=nombre, hover_data=hover,
-                color_continuous_scale="YlOrRd" if metrica != "m_autoridades_respetan" else "YlGnBu",
+                color_continuous_scale="Plotly3_r" if metrica != "m_autoridades_respetan" else "Plotly3_r",
                 size_max=32, zoom=7.2, center=geo.CENTRO_GTO, map_style=estilo, height=620)
             fig.update_layout(margin=dict(l=0, r=0, t=0, b=0))
             st.plotly_chart(fig, width="stretch")
@@ -251,7 +252,7 @@ def render():
             filas += [{"afirmación": etq, "respuesta": r, "%": vc[r]} for r in L.ORD["likert"]]
         t = pd.DataFrame(filas)
         fig = px.bar(t, x="%", y="afirmación", color="respuesta", orientation="h", barmode="stack",
-                    category_orders={"respuesta": L.ORD["likert"]}, color_discrete_sequence=ESCALA_MORADA,
+                    category_orders={"respuesta": L.ORD["likert"]}, color_discrete_sequence=ESCALA_ACTITUDES,
                     title="Acuerdo con afirmaciones sobre la comunidad (%)", height=480)
         fig.update_layout(yaxis_title=None, xaxis_title="%", legend=dict(orientation="h", y=-0.15))
         mostrar(fig)
