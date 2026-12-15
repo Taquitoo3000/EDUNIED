@@ -1,7 +1,7 @@
 import uuid
 import streamlit as st
 from functions.database import obtener_engine, cargar_datos, log_event
-from views import home, capturar, buscar, stats, login
+from views import home, capturar, buscar, stats, login, comunidades
 
 st.set_page_config(
     page_title="EDUNIED",
@@ -80,9 +80,13 @@ pagina_stats = st.Page(
     lambda: stats.render(df),
     title="Estadísticas", icon=":material/bar_chart:", url_path="estadisticas",
 )
+pagina_comunidades = st.Page(
+    lambda: comunidades.render(),
+    title="Comunidades", icon=":material/nature_people:", url_path="comunidades",
+)
 
 pagina_seleccionada = st.navigation(
-    [pagina_home, pagina_capturar, pagina_buscar, pagina_stats]
+    [pagina_home, pagina_capturar, pagina_buscar, pagina_stats, pagina_comunidades]
 )
 pagina_seleccionada.run()
 

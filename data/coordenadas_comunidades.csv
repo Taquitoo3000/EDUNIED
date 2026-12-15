@@ -1,0 +1,64 @@
+municipio,clave_comunidad,comunidad,lat,lon,nivel,detalle
+San Diego de la Unión,presita de la luz,La presita de la Luz,,,no_encontrada,
+Coroneo,loma bonita,Loma bonita,20.2669806,-100.3463538,comunidad,"Loma Bonita (El Espinazo), Piedra Larga, Coroneo, Guanajuato, 38595, México"
+Coroneo,piedra larga,Piedra larga,20.2602745,-100.3347599,comunidad,"Piedra Larga, Coroneo, Guanajuato, 38595, México"
+Coroneo,cerro colorado,Cerro colorado,20.2319324,-100.3524469,comunidad,"Cerro Colorado, Coroneo, Guanajuato, 38593, México"
+Coroneo,bodo este,Bodó este,,,no_encontrada,
+Coroneo,bodo sur,Bodo Sur,20.1964704,-100.3730541,comunidad,"Bodo Sur, Las Arboledas, Coroneo, Guanajuato, 38590, México"
+Coroneo,puertecito,El Puertecito,20.1618923,-100.3914688,comunidad,"El Puertecito, Coroneo, Guanajuato, 38596, México"
+Coroneo,cerro prieto,Cerro Prieto,20.2076993,-100.3753815,comunidad,"Carretera Coroneo-Cerro Prieto Poniente, Magisterio Ac, Coroneo, Guanajuato, 38590, México"
+Acámbaro,agua caliente,Agua Caliente,20.0403644,-100.6732133,comunidad,"Agua Caliente, Acámbaro, Guanajuato, 38765, México"
+Acámbaro,montes,Los Montes,,,no_encontrada,
+Acámbaro,desmontes,Los Desmontes,19.9576054,-100.7407164,comunidad,"Los Desmontes, Acámbaro, Guanajuato, 38786, México"
+Jerécuaro,puragua,Puragua,,,no_encontrada,
+Salvatierra,san jose del carmen,San José del Carmen,20.273825,-100.8917703,comunidad,"San Jose Del Carmen, Salvatierra, Guanajuato, 38910, México"
+Salvatierra,san pedro de los n,San Pedro de los N.,,,no_encontrada,
+Yuriria,san miguel el alto,San Miguel el Alto,20.2104908,-101.1778692,comunidad,"San Miguel El Alto, Yuriria, Guanajuato, 38950, México"
+Moroleón,pinicuaro,Piñícuaro,20.0464548,-101.2406576,comunidad,"Piñicuaro, Moroleón, Guanajuato, 38995, México"
+Moroleón,salto,El Salto,20.0489577,-101.1843889,comunidad,"El Salto, Moroleón, Guanajuato, 38989, México"
+Santa Cruz de Juventino Rosas,santiago de cuenda,Santiago de Cuenda,20.5979326,-100.9966318,comunidad,"Santiago De Cuenda, Santa Cruz de Juventino Rosas, Guanajuato, 38253, México"
+Apaseo el Grande,jocoqui,Jocoqui,20.5825794,-100.700834,comunidad,"Jocoqui Y Anexas, Apaseo el Grande, Guanajuato, 38174, México"
+Comonfort,neutla,Neutla,20.7064468,-100.8383978,comunidad,"Neutla, Comonfort, Guanajuato, 38220, México"
+León,santa ana del conde,Santa Ana del Conde,20.9575183,-101.5710764,comunidad,"Panteon De Santa Ana del Conde, Benito Juarez, León, Guanajuato, 37686, México"
+Cortazar,manantiales,Manantiales,20.3956085,-100.965615,comunidad,"Manantiales, Cañada de Caracheo, Cortazar, Guanajuato, 38499, México"
+Apaseo el Grande,norita,La Norita,20.5559135,-100.515646,comunidad,"La Norita, Apaseo el Grande, Guanajuato, 38185, México"
+Apaseo el Grande,caleras de amexhe,Caleras de Amexhe,20.5625297,-100.5563733,comunidad,"Caleras de Amexhe, Apaseo el Grande, Guanajuato, 38177, México"
+León,loza de los padres,Loza de los Padres,21.0710726,-101.5470436,comunidad,"Loza De Los Padres, Duarte, León, Guanajuato, 37680, México"
+León,heroes de leon,Héroes de León,21.0714957,-101.5628302,comunidad,"Héroes de León, Hroes Len, León, Guanajuato, 37544, México"
+León,losa,La Losa,,,no_encontrada,
+León,san rafael de los ramirez,San Rafael de los Ramírez,,,no_encontrada,
+Apaseo el Grande,san jose agua azul,"San José, Agua Azul",,,no_encontrada,
+Apaseo el Grande,san pedro,San Pedro,20.5075178,-100.6322382,comunidad,"San Pedro Tenango, Apaseo el Grande, Guanajuato, 38190, México"
+Silao de la Victoria,dorana,La Doraña,,,no_encontrada,
+Purísima del Rincón,san andres de jalpa,San Andres de Jalpa,20.8876757,-101.9762569,comunidad,"San Andrés de Jalpa, Purísima del Rincón, Guanajuato, 36433, México"
+Manuel Doblado,guayabo de sta rita,Guayabo de Sta Rita,20.6963171,-101.9038894,comunidad,"Guayabo De Santa Rita, Manuel Doblado, Guanajuato, 36486, México"
+Romita,jaguey,Jaguey,20.9038185,-101.6383247,comunidad,"San Carlos Del Jaguey, Romita, Guanajuato, 36214, México"
+Purísima del Rincón,jalpa de canovas,Jalpa de canovas,20.8811333,-101.9858303,comunidad,"Jalpa de Cánovas, Purísima del Rincón, Guanajuato, 36433, México"
+Valle de Santiago,san cristobal,San Cristobal,20.3899004,-101.397931,comunidad,"San Cristobal, Valle de Santiago, Guanajuato, 38446, México"
+Valle de Santiago,cerro colorado,Cerro colorado,20.401156,-101.3241495,comunidad,"Cerro Colorado, Valle de Santiago, Guanajuato, 38447, México"
+Pueblo Nuevo,panales,Panales,20.5611198,-101.3357506,comunidad,"Panales, Pueblo Nuevo, Guanajuato, 36897, México"
+Pueblo Nuevo,casa blanca,Casa blanca,20.5712129,-101.3175254,comunidad,"Casa Blanca, Pueblo Nuevo, Guanajuato, 36897, México"
+Irapuato,jacaranda,Jacaranda,20.7380218,-101.2870695,comunidad,"Calle Jacaranda, Lo De Sierra, Irapuato, Guanajuato, 36825, México"
+Salamanca,divisador,Divisador,20.5796512,-101.1563315,comunidad,"El Divisador, Salamanca, Guanajuato, 36754, México"
+Salamanca,ramillete,Ramillete,,,no_encontrada,
+Guanajuato,teresa,Teresa,20.9592606,-101.3174089,comunidad,"Santa Teresa, Municipio de Guanajuato, Guanajuato, 36260, México"
+Dolores Hidalgo,ventanillla,La ventanillla,,,no_encontrada,
+Doctor Mora,noria,La noria,21.1189601,-100.3824854,comunidad,"La Noria De Charcas, Doctor Mora, Guanajuato, 37967, México"
+San Luis de la Paz,mision de chcimequillas,Misión de chcimequillas,,,no_encontrada,
+San Luis de la Paz,san ignacio,San Ignacio,21.281863,-100.5349993,comunidad,"San Ignacio, San Luis de la Paz, Guanajuato, 37906, México"
+San Luis de la Paz,san nicolas,San Nicolas,21.263828,-100.5553178,comunidad,"San Nicolas Del Carmen, San Luis de la Paz, Guanajuato, 37915, México"
+Santiago Maravatío,ojo de agua,Ojo de agua,20.1445817,-101.0261662,comunidad,"Ojo De Agua De La Yerbabuena, Santiago Maravatío, Guanajuato, 38978, México"
+San José Iturbide,talega,Talega,20.9906646,-100.6824831,comunidad,"La Talega, San Miguel de Allende, Guanajuato, 37883, México"
+San José Iturbide,ojo de agua,Ojo de agua,21.0126837,-100.3166664,comunidad,"Ojo De Agua Del Refugio, San José Iturbide, Guanajuato, 37995, México"
+Atarjea,chilarito,Chilarito,21.1883212,-99.8718337,comunidad,"Ramal a el Chilarito, Atarjea, Guanajuato, México"
+Santa Catarina,copudo,El copudo,,,no_encontrada,
+Tarimoro,cacalote,Cacalote,20.3507429,-100.7887609,comunidad,"San Juan Bautista Cacalote, Tarimoro, Guanajuato, 38715, México"
+Tierra Blanca,nogal,El nogal,,,no_encontrada,
+Xichú,santa rosa,Santa Rosa,21.2873394,-100.0881737,comunidad,"Mision De Santa Rosa, Xichú, Guanajuato, 37930, México"
+Victoria,mision de arnedo,Misión de Arnedo,21.2314751,-100.2530725,comunidad,"Mision De Arnedo, Victoria, Guanajuato, 37927, México"
+San Miguel de Allende,montecillo de nieto,Montecillo de nieto,,,no_encontrada,
+Uriangato,lagunilla del encinal,Lagunilla del encinal,20.1210576,-101.098503,comunidad,"Lagunilla del Encinal, Uriangato, Guanajuato, 38988, México"
+Celaya,san juan de la vega,San juan de la vega,20.6258833,-100.7621826,comunidad,"San Juan de la Vega, Celaya, Guanajuato, 38100, México"
+Jaral del Progreso,santiago capitiro,Santiago Capitiro,20.305144,-101.0185618,comunidad,"Santiago Capitiro, Jaral del Progreso, Guanajuato, 38484, México"
+Villagrán,jose agua azul,Jose Agua Azul,,,no_encontrada,
+Apaseo el Grande,san pedro tenango,San Pedro Tenango,20.5075178,-100.6322382,comunidad,"San Pedro Tenango, Apaseo el Grande, Guanajuato, 38190, México"

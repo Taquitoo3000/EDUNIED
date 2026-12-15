@@ -1,3 +1,6 @@
 .streamlit/secrets.toml
 importar.py
 actividades.xlsx
+__pycache__/
+*.py[cod]
+*.pyo
