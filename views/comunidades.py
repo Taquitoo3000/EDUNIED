@@ -1,6 +1,8 @@
 import pandas as pd
 import plotly.express as px
 import streamlit as st
+import pydeck as pdk
+from plotly.colors import sample_colorscale
 
 from functions import geo
 from functions import limpieza as L
@@ -114,6 +116,35 @@ def render():
         fig.update_layout(xaxis_title="%", yaxis_title=None)
         mostrar(fig)
 
+    def mapa_3d(agg, nombre, etiqueta, metrica, nivel, estilo):
+        """Columnas 3D: altura = nº de encuestas, color = métrica elegida."""
+        a = agg.copy()
+        a["nombre"] = a[nombre]
+        if metrica == "n":
+            val = a["n"].astype(float)
+            a["valor_txt"] = a["n"].astype(int).astype(str)
+        else:
+            val = a[etiqueta].astype(float)
+            a["valor_txt"] = val.map(lambda v: "s/d" if pd.isna(v) else f"{v:.0f}%")
+        lo, hi = val.min(), val.max()
+        t = ((val - lo) / (hi - lo)).fillna(0) if hi > lo else val * 0 + 0.5
+        cols = sample_colorscale("YlOrRd", t.clip(0, 1).tolist())
+        a["color"] = [[int(float(x)) for x in c[4:-1].split(",")] + [220] for c in cols]
+        escala = (30000 if nivel == "Municipio" else 9000) / max(a["n"].max(), 1)
+        capa = pdk.Layer(
+            "ColumnLayer", a, get_position=["lon_p", "lat_p"], get_elevation="n", elevation_scale=escala,
+            radius=5500 if nivel == "Municipio" else 1800, get_fill_color="color", extruded=True,
+            pickable=True, auto_highlight=True)
+        vista = pdk.ViewState(latitude=geo.CENTRO_GTO["lat"], longitude=geo.CENTRO_GTO["lon"],
+                            zoom=7.6, pitch=55, bearing=-15)
+        tip = {"html": "<b>{nombre}</b><br/>Encuestas: {n}<br/>" + (etiqueta + ": {valor_txt}" if metrica != "n" else ""),
+            "style": {"backgroundColor": "#222", "color": "white"}}
+        st.pydeck_chart(pdk.Deck(layers=[capa], initial_view_state=vista, tooltip=tip, map_style=estilo), height=620)
+        st.markdown(
+            f"<div style='display:flex;align-items:center;gap:8px;font-size:13px'>{etiqueta}: {lo:.0f}"
+            "<div style='width:160px;height:10px;background:linear-gradient(90deg,#ffffcc,#fd8d3c,#800026)'></div>"
+            f"{hi:.0f}</div>", unsafe_allow_html=True)
+
 
     # ------------------------------------------------------------------ encabezado y KPIs
     st.title("Comunidades rurales de Guanajuato 2026")
@@ -144,10 +175,12 @@ def render():
         "% cree que las autoridades respetan derechos": "m_autoridades_respetan",
     }
     with tabs[0]:
-        c1, c2, c3 = st.columns([1, 2, 1])
+        c0, c1, c2, c3 = st.columns([1, 1, 2, 1])
+        vista3d = c0.radio("Vista", ["2D", "3D"], horizontal=True)
         nivel = c1.radio("Nivel", ["Municipio", "Comunidad"], horizontal=True)
         etiqueta = c2.selectbox("Colorear por", list(METRICAS))
-        estilo = c3.selectbox("Mapa base", ["light","dark","open-street-map", "satellite-streets"])
+        estilo = c3.selectbox("Mapa base", ["light", "dark", "road"] if vista3d == "3D"
+                            else ["light", "dark", "open-street-map", "satellite-streets"])
         metrica = METRICAS[etiqueta]
 
         d = f if nivel == "Municipio" else f[f["nivel_geo"] == "comunidad"]
@@ -173,12 +206,15 @@ def render():
             hover = {"n": True, "lat_p": False, "lon_p": False}
             if metrica != "n":
                 hover.update({etiqueta: ":.0f", "n con dato": True})
-            fig = px.scatter_map(
-                agg, lat="lat_p", lon="lon_p", size="n", color=color, hover_name=nombre, hover_data=hover,
-                color_continuous_scale="Plotly3_r" if metrica != "m_autoridades_respetan" else "Plotly3_r",
-                size_max=32, zoom=7.2, center=geo.CENTRO_GTO, map_style=estilo, height=620)
-            fig.update_layout(margin=dict(l=0, r=0, t=0, b=0))
-            st.plotly_chart(fig, width="stretch")
+            if vista3d == "3D":
+                mapa_3d(agg, nombre, etiqueta, metrica, nivel, estilo)
+            else:
+                fig = px.scatter_map(
+                    agg, lat="lat_p", lon="lon_p", size="n", color=color, hover_name=nombre, hover_data=hover,
+                    color_continuous_scale="Plotly3_r" if metrica != "m_autoridades_respetan" else "Plotly3_r",
+                    size_max=32, zoom=7.2, center=geo.CENTRO_GTO, map_style=estilo, height=620)
+                fig.update_layout(margin=dict(l=0, r=0, t=0, b=0))
+                st.plotly_chart(fig, width="stretch")
             st.caption("Tamaño = número de encuestas. Con 1–3 encuestas por punto los porcentajes son **muy ruidosos**: "
                     "léelos como pistas, no como diferencias estadísticas.")
             if nivel == "Municipio":
